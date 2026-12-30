@@ -47,6 +47,10 @@ router.get("/feed", function(req, res){
   res.render("feed"); 
 });
 
+router.get("/upload", isLoggedIn, function (req, res) {
+  res.render("upload");
+});
+
 router.post("/upload", isLoggedIn, upload.single("file"), async function (req, res) {
   // try {
   //   const createdpost = await postModel.create({

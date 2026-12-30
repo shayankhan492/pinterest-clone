@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Pin | Pinterest Clone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/stylesheets/upload.css" />
+  <script src="/javascripts/upload.js" defer></script>
+</head>
+<body>
+
+  <div class="upload-overlay">
+    <div class="upload-box">
+      
+      <!-- Header -->
+      <div class="upload-header">
+        <h2>Upload Pin</h2>
+        <a href="/profile" class="close-btn"><i class="fas fa-times"></i></a>
+      </div>
+
+      <form action="/upload" method="POST" enctype="multipart/form-data" class="upload-body">
+        
+        <!-- Left: Drag & Drop Area -->
+        <div class="drop-zone" id="dropZone">
+          <input type="file" name="file" id="fileInput" accept="image/*" hidden required />
+          
+          <div id="dropContent" class="drop-content">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Drop files to upload</p>
+            <span>or <label for="fileInput" class="browse-link">browse</label></span>
+          </div>
+
+          <div id="previewContainer" class="preview-container" style="display: none;">
+            <img id="imagePreview" src="" alt="Preview" />
+            <button type="button" id="changeImageBtn" class="change-img-btn">Change Image</button>
+          </div>
+        </div>
+
+        <!-- Right: Options -->
+        <div class="upload-options">
+          <div class="tabs">
+            <span class="tab active">Options</span>
+            <span class="tab">Description</span>
+            <span class="tab">Advanced</span>
+          </div>
+
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" name="postText" placeholder="Give your pin a title..." required />
+          </div>
+
+          <div class="row">
+            <div class="form-group half">
+              <label>Category</label>
+              <select>
+                <option>None</option>
+                <option>Art</option>
+                <option>Fashion</option>
+                <option>Food</option>
+                <option>Travel</option>
+              </select>
+            </div>
+            <div class="form-group half">
+              <label>Privacy</label>
+              <select>
+                <option>Public (Everyone)</option>
+                <option>Private</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea rows="2" placeholder="Tell everyone what your Pin is about..."></textarea>
+          </div>
+
+          <div class="upload-actions">
+            <button type="submit" class="submit-btn">Upload Pin</button>
+            <a href="/profile" class="cancel-btn">Cancel</a>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

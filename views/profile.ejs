@@ -54,17 +54,17 @@
 
     <div class="profile-stats">
       <div class="stat-box"><strong><%= user.posts ? user.posts.length : 0 %></strong><span>Pins</span></div>
-      <div class="stat-box"><strong>340</strong><span>Followers</span></div>
+      <div class="stat-box"><strong>3400000</strong><span>Followers</span></div>
       <div class="stat-box"><strong>180</strong><span>Following</span></div>
       <div class="stat-actions">
-        <form action="/upload" method="POST" enctype="multipart/form-data">
-          <input type="text" name="postText" placeholder="Enter post title/description..." required />
-          <input type="file" name="file" accept="image/*" required />
-          <button type="submit">Upload</button>
-        </form>
-        <button class="edit-btn" id="editProfileBtn"><i class="fas fa-pen"></i> Edit Profile</button>
-        <button class="share-btn" id="shareProfileBtn"><i class="fas fa-share"></i> Share</button>
+  <a href="/upload" class="upload-toggle-btn">
+    <i class="fas fa-plus"></i> Upload Pin
+  </a>
+  <button class="edit-btn" id="editProfileBtn"><i class="fas fa-pen"></i> Edit Profile</button>
+  <button class="share-btn" id="shareProfileBtn"><i class="fas fa-share"></i> Share</button>
+
       </div>
+    </div>
     </div>
   </section>
 
