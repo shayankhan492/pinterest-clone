@@ -26,7 +26,7 @@
     </form>
     <div class="nav-actions">
       <a href="/profile" class="nav-link">
-        <img src="<%= currentUser.dp %>" alt="DP" class="nav-dp" />
+        <img src="<%= currentUser.dp.startsWith('http') ? currentUser.dp : '/images/uploads/' + currentUser.dp %>" alt="DP" class="nav-dp" />
         <%= currentUser.username %>
       </a>
       <a href="/upload" class="upload-toggle-btn"><i class="fas fa-plus"></i> Upload</a>
@@ -39,16 +39,21 @@
     <div class="masonry-grid">
       <% if (posts && posts.length > 0) { %>
         <% posts.forEach(post => { %>
-            <div class="pin-card" data-post-id="<%= post._id %>">
+          <div class="pin-card" data-post-id="<%= post._id %>">
             <div class="pin-image" style="overflow: hidden; background: #efefef;">
               <img src="/images/uploads/<%= post.image %>" alt="<%= post.imageText %>" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
             </div>
 
             <div class="pin-footer">
+              <!-- <-- CHANGE START: Yahan user dp aur username ko clickable link banaya hai -->
               <div class="post-user-info">
-                <img src="<%= post.user.dp %>" alt="user" class="post-user-dp" />
-                <span class="pin-title"><%= post.imageText %></span>
+                <a href="/user/<%= post.user.username %>" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:inherit;">
+                  <img src="<%= post.user.dp.startsWith('http') ? post.user.dp : '/images/uploads/' + post.user.dp %>" alt="user" class="post-user-dp" />
+                  <span class="pin-title"><%= post.user.username %></span>
+                </a>
               </div>
+              <!-- <-- CHANGE END -->
+
               <span class="likes">
                 <i class="fas fa-heart"></i> 
                 <span class="like-count"><%= post.likes ? post.likes.length : 0 %></span>

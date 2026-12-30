@@ -9,7 +9,9 @@ const userSchema = new mongoose.Schema({
   email:    { type: String, required: true, unique: true },
   fullName: { type: String, required: true },
   dp:       { type: String, default: 'https://via.placeholder.com/150' }, // profile picture URL
-  posts:    [{ type: mongoose.Schema.Types.ObjectId, ref: 'Post' }],        // array of Pin ids
+  posts:    [{ type: mongoose.Schema.Types.ObjectId, ref: 'Post' }], 
+  followers: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
+  following: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
 });
 
 

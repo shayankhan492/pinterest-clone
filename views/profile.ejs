@@ -62,8 +62,8 @@
 
     <div class="profile-stats">
       <div class="stat-box"><strong><%= user.posts ? user.posts.length : 0 %></strong><span>Pins</span></div>
-      <div class="stat-box"><strong>3400000</strong><span>Followers</span></div>
-      <div class="stat-box"><strong>180</strong><span>Following</span></div>
+      <div class="stat-box"><strong><%= user.followers ? user.followers.length : 0 %></strong><span>Followers</span></div>
+      <div class="stat-box"><strong><%= user.following ? user.following.length : 0 %></strong><span>Following</span></div>
       <div class="stat-actions">
   <a href="/upload" class="upload-toggle-btn">
     <i class="fas fa-plus"></i> Upload Pin

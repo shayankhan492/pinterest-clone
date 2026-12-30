@@ -56,7 +56,51 @@ router.get("/feed", isLoggedIn, async function(req, res){
   }catch (err) {
     res.status(500).send("Error: " + err.message);
   }
-  res.render("upload");
+});
+
+router.get("/user/:username", isLoggedIn, async function(req, res){
+  try{
+    const user = await userModel.findOne({username: req.params.username}).populate("posts");
+    const currentUser = await userModel.findOne({username: req.session.passport.user});
+    if (!user) return res.status(404).send("User not found");
+    res.render("userProfile", { user, currentUser });
+  }catch(err){
+    res.status(500).send("Error: " + err.message);
+  }
+});
+
+// Follow / Unfollow route
+router.post("/follow/:userId", isLoggedIn, async function (req, res) {
+  try {
+    const targetId = req.params.userId;
+    const currentUser = await userModel.findOne({ username: req.session.passport.user });
+    const targetUser = await userModel.findById(targetId);
+
+    if (!targetUser) return res.status(404).json({ error: "User not found" });
+    if (currentUser._id.equals(targetUser._id)) {
+      return res.status(400).json({ error: "Cannot follow yourself" });
+    }
+
+    const isFollowing = currentUser.following.includes(targetId);
+
+    if (isFollowing) {
+      currentUser.following.pull(targetId);
+      targetUser.followers.pull(currentUser._id);
+    } else {
+      currentUser.following.push(targetId);
+      targetUser.followers.push(currentUser._id);
+    }
+
+    await currentUser.save();
+    await targetUser.save();
+
+    res.json({
+      following: !isFollowing,
+      followersCount: targetUser.followers.length,
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 router.get("/upload", isLoggedIn, function (req, res) {
