@@ -43,8 +43,20 @@ router.post("/register", function (req, res) {
   })
 });
 
-router.get("/feed", function(req, res){
-  res.render("feed"); 
+router.get("/feed", isLoggedIn, async function(req, res){
+  try{
+    // all posts with users data(name,dp) in newest in first order
+    const posts = await postModel.find().populate("user").sort({createdAt: -1})
+
+    //loggedin user data
+    const currentUser = await userModel.findOne({ username: req.session.passport.user });
+
+    res.render("feed", { posts, currentUser });
+
+  }catch (err) {
+    res.status(500).send("Error: " + err.message);
+  }
+  res.render("upload");
 });
 
 router.get("/upload", isLoggedIn, function (req, res) {
