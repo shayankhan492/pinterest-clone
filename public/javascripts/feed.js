@@ -1,27 +1,41 @@
 document.addEventListener("DOMContentLoaded", () => {
   
   // 1. Like Button (Heart) Toggle - Frontend count
-  document.querySelectorAll(".likes").forEach((like) => {
-    like.addEventListener("click", (e) => {
+  document.querySelectorAll(".likes").forEach((likeBtn) => {
+    likeBtn.addEventListener("click", async (e) => {
       e.preventDefault();
       e.stopPropagation();
-      const countSpan = like.querySelector(".like-count");
-      const icon = like.querySelector("i");
-      let count = parseInt(countSpan.innerText);
 
-      if (icon.classList.contains("far")) {
-        icon.classList.remove("far");
-        icon.classList.add("fas");
-        icon.style.color = "#e60023";
-        countSpan.innerText = count + 1;
-      } else {
-        icon.classList.remove("fas");
-        icon.classList.add("far");
-        icon.style.color = "#767676";
-        countSpan.innerText = count - 1;
+      // Card se postId nikalo
+      const card = likeBtn.closest(".pin-card");
+      const postId = card.getAttribute("data-post-id");
+      if (!postId) return;
+
+      try {
+        const response = await fetch(`/like/${postId}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" }
+        });
+        const data = await response.json();
+
+        if (data.likesCount !== undefined) {
+          const countSpan = likeBtn.querySelector(".like-count");
+          const icon = likeBtn.querySelector("i");
+          countSpan.innerText = data.likesCount;
+
+          // Icon color toggle
+          if (data.liked) {
+            icon.style.color = "#e60023";
+          } else {
+            icon.style.color = "#767676";
+          }
+        }
+      } catch (err) {
+        console.error("Like error:", err);
       }
     });
-  });
+
+});
 
   // 2. Pin Card par click karne se kuch karna ho (optional)
   document.querySelectorAll(".pin-card").forEach((card) => {

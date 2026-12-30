@@ -99,6 +99,35 @@ router.post("/login", passport.authenticate("local", {
 }), function(req, res){
 });
 
+router.post("/like/:postId", async function(req, res){
+  try{
+    const postId = req.params.postId;
+    const user = await userModel.findOne({username: req.session.passport.user});
+    const post = await postModel.findById(postId);
+
+    if (!post) {
+      return res.status(404).json({ error: "Post not found" });
+    }
+
+    // Check karo ki user ne pehle like kiya hai ya nahi
+    const alreadyLiked = post.likes.includes(user._id);
+
+    if (alreadyLiked) {
+      // Unlike karo (array se hatao)
+      post.likes.pull(user._id);
+    } else {
+      // Like karo (array mein daalo)
+      post.likes.push(user._id);
+    }
+
+    await post.save();
+    res.json({ liked: !alreadyLiked, likesCount: post.likes.length });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+    
+  });
+
 router.get("/logout", function(req, res){
   req.logout(function(err) {
     if (err) { return next(err); }

@@ -39,7 +39,7 @@
     <div class="masonry-grid">
       <% if (posts && posts.length > 0) { %>
         <% posts.forEach(post => { %>
-          <div class="pin-card">
+            <div class="pin-card" data-post-id="<%= post._id %>">
             <div class="pin-image" style="overflow: hidden; background: #efefef;">
               <img src="/images/uploads/<%= post.image %>" alt="<%= post.imageText %>" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
             </div>
