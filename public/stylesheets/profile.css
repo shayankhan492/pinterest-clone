@@ -399,3 +399,28 @@ body {
   .stat-actions { margin-left: 0; }
   .search-bar { display: none; }
 }
+
+.dp-upload-form {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  z-index: 2;
+}
+.dp-upload-label {
+  background: #111;
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  transition: 0.2s;
+  font-size: 14px;
+}
+.dp-upload-label:hover {
+  background: #e60023;
+  transform: scale(1.05);
+}

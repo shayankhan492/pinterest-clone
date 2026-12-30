@@ -92,6 +92,24 @@ router.post("/upload", isLoggedIn, upload.single("file"), async function (req, r
   res.redirect("/profile");
 });
 
+// POST /upload-dp -> Profile picture update karega
+router.post("/upload-dp", isLoggedIn, upload.single("dp"), async function(req, res){
+  try{
+    if(!req.file){
+      return res.status(404).send("No File Uploaded")
+    }
+
+    const user = await userModel.findOne({username: req.session.passport.user });
+    user.dp = req.file.filename; // Sirf filename save kar rahe hain (baaki path EJS mein lagega)
+    await user.save();
+
+    res.redirect("/profile");
+  } catch (err) {
+    res.status(500).send("Error: " + err.message);
+  
+  }
+} )
+
 router.post("/login", passport.authenticate("local", {
   successRedirect: "/profile",
   failureRedirect: "/login",

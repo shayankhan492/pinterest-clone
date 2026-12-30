@@ -36,9 +36,17 @@
       <img src="https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=1200&q=80" alt="Cover" />
     </div>
 
-    <div class="profile-info">
-      <div class="avatar-wrapper">
-        <img src="<%= user.dp %>" alt="Profile Picture" class="profile-pic" />
+        <div class="profile-info">
+      <div class="avatar-wrapper" style="position: relative;">
+        <img src="<%= user.dp.startsWith('http') ? user.dp : '/images/uploads/' + user.dp %>" alt="Profile Picture" class="profile-pic" />
+        
+        <!-- DP Upload Form -->
+        <form action="/upload-dp" method="POST" enctype="multipart/form-data" class="dp-upload-form">
+          <label for="dpInput" class="dp-upload-label" title="Change Profile Picture">
+            <i class="fas fa-camera"></i>
+          </label>
+          <input type="file" id="dpInput" name="dp" accept="image/*" required onchange="this.form.submit()" hidden />
+        </form>
       </div>
       <div class="user-details">
         <div class="name-row">
