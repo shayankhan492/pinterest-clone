@@ -8,6 +8,7 @@ const userSchema = new mongoose.Schema({
   // password: { type: String, required: true },
   email:    { type: String, required: true, unique: true },
   fullName: { type: String, required: true },
+  bio:      { type: String, default: 'Front-end Developer & UI/UX Designer. Love building web apps! 🚀' },
   dp:       { type: String, default: 'https://via.placeholder.com/150' }, // profile picture URL
   posts:    [{ type: mongoose.Schema.Types.ObjectId, ref: 'Post' }], 
   followers: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],

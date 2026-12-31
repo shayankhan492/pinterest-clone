@@ -190,6 +190,33 @@ router.post("/like/:postId", async function(req, res){
     
   });
 
+
+// GET /edit-profile -> form dikhata hai
+router.get("/edit-profile", isLoggedIn, async function(req, res){
+  const user = await userModel.findOne({ username: req.session.passport.user });
+  res.render("editProfile", { user });
+})
+
+// POST /edit-profile -> data update karta hai
+router.post("/edit-profile", isLoggedIn, async function(req, res){
+   try {
+    const { fullName, username, email, bio } = req.body;
+    const currentUsername = req.session.passport.user;
+
+    await userModel.findOneAndUpdate(
+      { username: currentUsername },
+      { fullName, username, email, bio },
+      { new: true }
+    );
+
+    res.redirect("/profile");
+  } catch (err) {
+    res.status(500).send("Error: " + err.message);
+  }
+});
+
+
+
 router.get("/logout", function(req, res){
   req.logout(function(err) {
     if (err) { return next(err); }

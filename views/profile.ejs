@@ -54,7 +54,7 @@
           <span class="badge"><i class="fas fa-check-circle"></i> Verified</span>
         </div>
         <p class="username">@<%= user.username %></p>
-        <p class="bio" id="userBio">Front-end Developer & UI/UX Designer. Love building web apps! 🚀</p>
+        <p class="bio" id="userBio"><%= user.bio %></p>
         <p class="email"><i class="fas fa-envelope"></i> <%= user.email %> </p>
         <p class="location"><i class="fas fa-map-marker-alt"></i> Bengaluru, India</p>
       </div>
@@ -68,7 +68,9 @@
   <a href="/upload" class="upload-toggle-btn">
     <i class="fas fa-plus"></i> Upload Pin
   </a>
-  <button class="edit-btn" id="editProfileBtn"><i class="fas fa-pen"></i> Edit Profile</button>
+  <a href="/edit-profile" class="edit-btn" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+      <i class="fas fa-pen"></i> Edit Profile
+  </a>
   <button class="share-btn" id="shareProfileBtn"><i class="fas fa-share"></i> Share</button>
 
       </div>

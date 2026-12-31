@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Profile | Pinterest Clone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/stylesheets/editProfile.css" />
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="/feed" class="brand"><i class="fab fa-pinterest"></i></a>
+    <div class="nav-actions">
+      <a href="/profile" class="nav-link"><i class="fas fa-arrow-left"></i> Back to Profile</a>
+    </div>
+  </nav>
+
+  <div class="upload-page-container">
+    <div class="upload-card">
+      <h2><i class="fas fa-user-edit" style="color:#e60023;"></i> Edit Profile</h2>
+      
+      <form action="/edit-profile" method="POST" class="upload-page-form">
+        <label style="text-align:left; font-size:13px; font-weight:600;">Full Name</label>
+        <input type="text" name="fullName" value="<%= user.fullName %>" required />
+
+        <label style="text-align:left; font-size:13px; font-weight:600;">Username</label>
+        <input type="text" name="username" value="<%= user.username %>" required />
+
+        <label style="text-align:left; font-size:13px; font-weight:600;">Email</label>
+        <input type="email" name="email" value="<%= user.email %>" required />
+
+        <label style="text-align:left; font-size:13px; font-weight:600;">Bio</label>
+        <textarea name="bio" rows="3" style="padding:12px; border:2px solid #efefef; border-radius:12px; font-family:'Poppins',sans-serif; font-size:14px; outline:none;"><%= user.bio %></textarea>
+
+        <button type="submit">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
